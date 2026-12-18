@@ -34,7 +34,7 @@ A reference or a single observation is welcome. The project makes no claim of pr
 
 ## Project history and AI use
 
-I’m Julian ([@JuliBD](https://github.com/JuliBD)). I submitted [the original square proof to Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/229618) with assistance from Gemini 4 Neon. I then explored generalizations with ChatGPT, including replacing individual edge constraints with a total length bound and varying the viewing angle. ChatGPT contributed substantially to the later mathematical arguments, Lean formalization and manuscript. I have not independently checked every step of the later proofs.
+I submitted [the original square proof to Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/229618) with assistance from Gemini 4 Neon. I then explored generalizations with ChatGPT, including replacing individual edge constraints with a total length bound and varying the viewing angle. ChatGPT contributed substantially to the later mathematical arguments, Lean formalization and manuscript. I have not independently checked every step of the later proofs.
 
 ## How to check the formalization
 
