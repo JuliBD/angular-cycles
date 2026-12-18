@@ -1,0 +1,14 @@
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+/AngularCycles-Revised.log
+/PentagonProof-Revised.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,98 @@
+def Sweep.Viewed : {n : ℕ} → (Fin n → Sweep.V) → Sweep.V → ℝ → Prop :=
+fun {n} v O θ => ∀ (i : Fin n), θ < InnerProductGeometry.angle (v i - O) (v ((finRotate n) i) - O)
+def Sweep.Eligible : {n : ℕ} → ℝ → (Fin n → Sweep.V) → Prop :=
+fun {n} θ v =>
+  4 ≤ n ∧
+    Function.Injective v ∧
+      (∀ (i j : Fin n),
+          i ≠ j →
+            OMA.S_mo_481323.side v i ∩ OMA.S_mo_481323.side v j ⊆
+              OMA.S_mo_481323.endpoints v i ∩ OMA.S_mo_481323.endpoints v j) ∧
+        Sweep.Apart v ∧ (∃ i j, i ≠ j ∧ dist (v i) (v j) = 1) ∧ ∃ O, Sweep.Viewed v O θ
+def Sweep.excesses : ℝ → ℕ → Set ℝ :=
+fun θ k => {a | ∃ n v, Sweep.Eligible θ v ∧ a = ∑ i, Budget.cost v i ^ k - ↑n}
+def Sweep.CP : ℝ → ℝ :=
+fun s => Sweep.Q s - 3 + 2 * Sweep.K s + √(1 + Sweep.Q s ^ 2 + 2 * Sweep.Q s * s)
+def Sweep.CE : ℝ → ℝ :=
+fun s => 2 * Sweep.Q s ^ 2 + 2 * s * (1 + Sweep.Q s)
+def Sweep.Q : ℝ → ℝ :=
+fun s => max 1 (4 * s ^ 2 - 2)
+def Sweep.K : ℝ → ℝ :=
+fun s => √((1 + s) / 2)
+Sweep.angle_totals {n : ℕ} (hn : 4 ≤ n) (v : Fin n → Sweep.V) (hs : n = 4 → Budget.clean v) (O : Sweep.V) (δ θ : ℝ)
+  (hd : 0 < δ) (ht : Real.pi / 2 ≤ θ) (ht' : θ < Real.pi) (hsep : ∀ (i j : Fin n), i ≠ j → δ ≤ dist (v i) (v j))
+  (ha : Sweep.Viewed v O θ) :
+  (↑n + Sweep.CE (Real.cos (Real.pi - θ))) * δ ^ 2 < ∑ i, Budget.cost v i ^ 2 ∧
+    (↑n + Sweep.CP (Real.cos (Real.pi - θ))) * δ < ∑ i, Budget.cost v i
+Sweep.triangle {n : ℕ} (hn : 3 ≤ n) (v : Fin n → Sweep.V) (hs : n = 4 → Budget.clean v) (O : Sweep.V) (δ θ : ℝ)
+  (hd : 0 < δ) (ht : Real.pi / 2 ≤ θ) (ht' : θ < Real.pi) (hsep : ∀ (i j : Fin n), i ≠ j → δ ≤ dist (v i) (v j))
+  (ha : Sweep.Viewed v O θ)
+  (budget :
+    ∑ i, Budget.cost v i ^ 2 ≤ (↑n + Sweep.CE (Real.cos (Real.pi - θ))) * δ ^ 2 ∨
+      ∑ i, Budget.cost v i ≤ (↑n + Sweep.CP (Real.cos (Real.pi - θ))) * δ) :
+  n = 3 ∧ θ < 2 * Real.pi / 3
+Sweep.sharp {θ ε : ℝ} (ht : Real.pi / 2 ≤ θ) (ht' : θ < Real.pi) (he : 0 < ε) :
+  ∃ v,
+    Function.Injective v ∧
+      (∀ (i j : Fin 4),
+          i ≠ j →
+            OMA.S_mo_481323.side v i ∩ OMA.S_mo_481323.side v j ⊆
+              OMA.S_mo_481323.endpoints v i ∩ OMA.S_mo_481323.endpoints v j) ∧
+        Sweep.Apart v ∧
+          dist (v 1) (v 3) = 1 ∧
+            (∀ (i : Fin 4), θ < InnerProductGeometry.angle (v i) (v ((finRotate 4) i))) ∧
+              ∑ i, Budget.cost v i ^ 2 < 4 + Sweep.CE (Real.cos (Real.pi - θ)) + ε ∧
+                ∑ i, Budget.cost v i < 4 + Sweep.CP (Real.cos (Real.pi - θ)) + ε
+Sweep.simultaneous {θ ε : ℝ} (ht : Real.pi / 2 ≤ θ) (ht' : θ < Real.pi) (he : 0 < ε) :
+  ∃ v,
+    Sweep.Eligible θ v ∧
+      ∑ i, Budget.cost v i ^ 2 - 4 ∈
+          Set.Ioo (Sweep.CE (Real.cos (Real.pi - θ))) (Sweep.CE (Real.cos (Real.pi - θ)) + ε) ∧
+        ∑ i, Budget.cost v i - 4 ∈ Set.Ioo (Sweep.CP (Real.cos (Real.pi - θ))) (Sweep.CP (Real.cos (Real.pi - θ)) + ε)
+Sweep.optimal {θ : ℝ} (ht : Real.pi / 2 ≤ θ) (ht' : θ < Real.pi) :
+  IsGLB (Sweep.excesses θ 2) (Sweep.CE (Real.cos (Real.pi - θ))) ∧
+    IsGLB (Sweep.excesses θ 1) (Sweep.CP (Real.cos (Real.pi - θ)))
+Sweep.triangle_attains {θ : ℝ} (ht : Real.pi / 2 ≤ θ) (hu : θ < 2 * Real.pi / 3) :
+  Function.Injective Sweep.tri ∧
+    (∀ (i j : Fin 3),
+        i ≠ j →
+          OMA.S_mo_481323.side Sweep.tri i ∩ OMA.S_mo_481323.side Sweep.tri j ⊆
+            OMA.S_mo_481323.endpoints Sweep.tri i ∩ OMA.S_mo_481323.endpoints Sweep.tri j) ∧
+      Sweep.Viewed Sweep.tri 0 θ ∧
+        (∀ (i j : Fin 3), i ≠ j → dist (Sweep.tri i) (Sweep.tri j) = √3) ∧
+          ∑ i, Budget.cost Sweep.tri i ^ 2 ≤ (3 + Sweep.CE (Real.cos (Real.pi - θ))) * √3 ^ 2 ∧
+            ∑ i, Budget.cost Sweep.tri i ≤ (3 + Sweep.CP (Real.cos (Real.pi - θ))) * √3
+Sweep.square_attains {θ : ℝ} (ht : θ < Real.pi / 2) :
+  Function.Injective Sweep.square ∧
+    (∀ (i j : Fin 4),
+        i ≠ j →
+          OMA.S_mo_481323.side Sweep.square i ∩ OMA.S_mo_481323.side Sweep.square j ⊆
+            OMA.S_mo_481323.endpoints Sweep.square i ∩ OMA.S_mo_481323.endpoints Sweep.square j) ∧
+      Sweep.Viewed Sweep.square 0 θ ∧
+        (∀ (i j : Fin 4), i ≠ j → √2 ≤ dist (Sweep.square i) (Sweep.square j)) ∧
+          ∑ i, Budget.cost Sweep.square i ^ 2 = 4 * √2 ^ 2 ∧ ∑ i, Budget.cost Sweep.square i = 4 * √2
+Sweep.impossible {n : ℕ} (hn : 0 < n) (v : Fin n → Sweep.V) (O : Sweep.V) {θ : ℝ} (h : Real.pi ≤ θ) :
+  ¬Sweep.Viewed v O θ
+'Sweep.angle_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.sixUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.triangle_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.square_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct.analyticFive {v : Direct.I → Sweep.V} {φ : ℝ} (hp : 0 < φ) (hu : φ ≤ Real.pi / 2) (hv : Sweep.Apart v)
+  (ha : Sweep.View φ v) :
+  178 / 25 + 4 * Real.cos φ < ∑ i, Budget.cost v i ^ 2 ∧ 3 + 4 * Sweep.K (Real.cos φ) < ∑ i, Budget.cost v i
+Direct.fiveMoment {v : Direct.I → Sweep.V} (hv : Sweep.Apart v) : 17 / 5 ≤ ∑ i, ‖v i‖ ^ 2
+Sweep.pentagon_explicit (v : Fin 5 → Sweep.V) (O : Sweep.V) (δ θ : ℝ) (hd : 0 < δ) (ht : Real.pi / 2 ≤ θ)
+  (ht' : θ < Real.pi) (hsep : ∀ (i j : Fin 5), i ≠ j → δ ≤ dist (v i) (v j))
+  (ha : ∀ (i : Fin 5), θ < InnerProductGeometry.angle (v i - O) (v ((finRotate 5) i) - O)) :
+  (178 / 25 - 4 * Real.cos θ) * δ ^ 2 < ∑ i, dist (v i) (v ((finRotate 5) i)) ^ 2 ∧
+    (3 + 4 * Real.sin (θ / 2)) * δ < ∑ i, dist (v i) (v ((finRotate 5) i))
+'Direct.fiveMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.analyticFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.pentagon_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

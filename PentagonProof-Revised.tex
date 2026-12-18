@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,fancyhdr,titlesec,hyperref}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{sea}{HTML}{06665F}
+\definecolor{ink}{HTML}{1C354A}
+\definecolor{rust}{HTML}{AB481F}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\running}
+\fancyhead[R]{\sffamily\small\color{ink}Discrete geometry \enspace / \enspace Research draft}
+\fancyfoot[L]{\small\color{ink}\sffamily 18 December 2026\enspace / \enspace Revised draft}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\Large\bfseries\color{sea}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\heading}[1]{{\color{ink}\fontsize{24.88}{27}\selectfont\bfseries\raggedright #1\par}\vspace{5pt}}
+\newcommand{\step}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\figtext}[1]{\par{\small\color{ink}#1\par}}
+\raggedbottom
+\newcommand{\running}{Five separated vertices}
+\begin{document}
+\heading{A direct proof of the pentagon case}
+Join five planar points in any cyclic order, allowing crossings. View the edges from a point $O$ distinct from all vertices. Section~\ref{pack} proves the packing lemma used below.
+\section{The five-edge estimate}\label{pent}
+Normalize the separation to one and put $O=0$. Let $r_i$ be the five radii,
+$\ell_i$ the edge lengths and $\omega_i$ the smaller angles at $O$. Throughout this section put
+\[
+ s=-\cos\theta,\quad k=\sqrt{(1+s)/2},\quad
+ M=\sum r_i^2,\quad S=\sum r_i,\quad A=\sum r_i r_{i+1}.
+\]
+Write $w_i=-\cos\omega_i>s$ and $W=\sum r_i r_{i+1}w_i$. Thus
+$E=\sum\ell_i^2=2(M+W)$ by the cosine law. The cyclic order is arbitrary.
+\begin{theorem}\label{five}
+If all ten distances are at least one and all five viewing angles exceed
+$\theta\ge\pi/2$, then
+\[
+ E>7.12+4s,\qquad P=\sum\ell_i>3+4k.
+\]
+\end{theorem}
+The first bound has a little slack. We use that slack to prove the second bound by removing the longest edge. All terminating decimals below are exact rationals.
+
+\subsection{Radial estimates}
+The packing lemma in Section~\ref{pack} gives $M\ge3.4$. For $t>0$ put $U(t)=\sum_i\min(r_i^2,t)$. Apply the lemma to the $j$ vertices with $r_i^2\le t$. Their contribution is at least the $j$th entry of $(0,0,0.5,1,2,3.4)$, indexed from zero. The others contribute $(5-j)t$. Minimizing over $j$ gives $U(0.5)\ge2$, $U(1)\ge3$, $U(1.4)\ge3.4$. Thus
+\begin{equation}\label{Sbound}
+ S\ge0.828U(0.5)+0.128U(1)+0.458U(1.4)\ge3.5972>3.59.
+\end{equation}
+Indeed, for a single squared radius the weighted sum of the three truncations is piecewise linear. It lies at or below the square root at $0,0.5,1,1.4$, hence everywhere by concavity and constancy after $1.4$.
+
+Let $m=\min(1/2,\min_i r_i)$ and $b=1-m$. Assign the baseline $m$ to a nearest vertex and $b$ to the others. All actual radii dominate their baselines by separation. The sum of the increments is $Y=S-1-3b$. Expanding products gives
+\begin{equation}\label{prod}
+ A\ge 2mb+3b^2+Y=S-1-mb>2.34.
+\end{equation}
+Each increment has coefficient at least $m+b=1$. After any edge is deleted, the remaining product sum satisfies
+\begin{equation}\label{path}
+ A_4\ge 2b+mY\ge2.59-3.59b+3b^2>1.3.
+\end{equation}
+At most $b^2$ of the baseline is lost, and each remaining coefficient is at least $m$.
+
+\newpage
+\subsection{The angular cost of an odd cycle}
+Our goal is $M+W>3.56+2s$. Choose signed turns $t_i$ congruent to the difference of successive arguments minus $\pi$, so $w_i=\cos t_i$ and $|t_i|<\phi=\pi-\theta$. The sum is an odd multiple of $\pi$ of magnitude less than $5\pi/2$, hence $\pm\pi$.
+
+For the energy proof alone, tighten the threshold by replacing $\phi$ by the midpoint of $\phi$ and $\max_i|t_i|$. Keep the symbols $\phi,s=\cos\phi$ for these new values. Then $s>0$ and $w_i>s$. A lower bound increasing in $s$ will imply the original one.
+
+Suppose $m\ge1/5$. When $\phi\ge\pi/3$, we claim
+\begin{equation}\label{odd}
+ \sum_i w_i\ge4s+1-2s^2.
+\end{equation}
+Round each $t_i$ to the nearer endpoint $\pm\phi$. The new sum is an odd multiple of $\phi$, so its distance from $\pm\pi$ is at least $3\phi-\pi$ for $\pi/3\le\phi\le\pi/2$. Thus $\sum_i(\phi-|t_i|)\ge3\phi-\pi$. For $0\le a\le\phi$ let $f(a)=\cos(\phi-a)-\cos\phi$. This function is increasing and concave with $f(0)=0$, so $f(a)+f(b)\ge f(a+b)$ when $a+b\le\phi$. Reduce the five nonnegative displacements until their sum is $3\phi-\pi\le\phi$. Summing the gains gives at least $f(3\phi-\pi)=1-2s^2-s$, proving \eqref{odd}.
+
+Since $r_ir_{i+1}\ge mb\ge0.16$, applying this estimate to the excesses $w_i-s$ gives
+\[
+ W>2.34s+0.16(1-s-2s^2)\ge0.16+2s\qquad (s\le1/2).
+\]
+For $s>1/2$, $W>sA>2.34s>0.16+2s$. Together with $M\ge3.4$ this settles the first case.
+
+\subsection{A vertex near the viewing point}
+Suppose $m<1/5$, so the other four radii are greater than $0.8$. We first improve \eqref{Sbound} to $S\ge3.72$. If any radius is at least $1.2$, then $S\ge m+3b+1.2>3.8$. Otherwise $r^2\le(b+1.2)r-1.2b$ on $[b,1.2]$, so
+\[
+ S\ge m+\frac{3.4-m^2+4.8b}{b+1.2}\ge3.72.
+\]
+After clearing the denominator the last difference has numerator
+$0.016+1.12m-2m^2$. Thus $A\ge S-1-mb>2.56$.
+
+Assume for contradiction that $M+W\le3.56+2s$. Put $D=0.16-0.56s$ and $T=W-sA$. Then
+\begin{equation}\label{slack}
+ 0\le M-3.4,\qquad 0<T,\qquad (M-3.4)+T\le D.
+\end{equation}
+In particular $s<2/7$. Remove the nearest vertex $mu$, where $u$ is a unit vector. The remaining four vertices in path order have unit directions $u_1,u_2,u_3,u_4$. Number the three surviving edges in that order. On each,
+\[
+ 0\le w_j-s\le T/0.64,\qquad w_j\le s+D/0.64\le2/7.
+\]
+
+\newpage
+\subsection{Two nearly opposite pairs}
+All four radii lie in $[0.8,1.3]$ since $M\le3.56$ and three other radii are at least $0.8$. Let $a,b,c$ be successive arguments on the path. Write $x=-\cos(a-b)$, $y=-\cos(b-c)$ and $z=\cos(a-c)$. We have $0\le x,y\le2/7$. Separation forces $z<0.8$, since otherwise the squared distance between the outside vertices is at most
+\[
+ (1.3-0.8)^2+2(1.3)^2(1-0.8)<1.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.90,>=Stealth]
+\foreach \x/\a/\b/\lab/\col in {0/95/105/Same side/rust,7.2/95/255/Opposite sides/sea}{
+\begin{scope}[xshift=\x cm]
+\draw[gray,dashed] (-2.4,0)--(2.4,0);
+\draw[->,ink,thick] (0,0)--(2,0) node[above]{$u_2$};
+\draw[->,sea,thick] (0,0)--(\a:1.55) node[right]{$u_1$};
+\draw[->,\col,thick] (0,0)--(\b:1.85) node[left]{$u_3$};
+\fill (0,0) circle (1.7pt) node[below right]{$O$};
+\node[font=\sffamily\small,text=\col] at (0,-2.25) {\lab};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\figtext{The middle ray points right. Two nearly perpendicular rays on the same side would place their vertices too close. On opposite sides their unit vectors almost cancel.}
+
+The identity $z=xy-\sin(a-b)\sin(b-c)$ now forces the two sines to have the same sign, since both have magnitude at least $0.95$. Hence $z\le(2/7)^2-0.95^2<-0.82$. Also $|\sin(a-c)|\le x+y$ by the addition formula. For any unit vector $u$ the projection of the two outer directions therefore satisfies
+\[
+ |u\cdot(u_1+u_3)|^2\le2(1+z)=\frac{2\sin^2(a-c)}{1-z}
+ \le1.05^2(x+y)^2.
+\]
+Repeat for $u_2,u_4$ and take $u$ along the removed vertex. Since each surviving radial product is at least $0.64$, we obtain
+\[
+ u\cdot\sum_{j=1}^4 u_j\ge-1.05(w_1+2w_2+w_3)
+ \ge-1.05(4s+2T/0.64).
+\]
+For a remaining vertex $r u_j$, separation from $mu$ implies
+$r\ge m(u\cdot u_j)+\sqrt{1-m^2+m^2(u\cdot u_j)^2}$. Replace the radical by $\sqrt{1-m^2}$, square the positive lower bound and sum. Including the removed vertex gives
+\[
+ M\ge4-3m^2+2m\sqrt{1-m^2}\,u\cdot\sum u_j
+ \ge3.88-0.42(4s+2T/0.64).
+\]
+Hence $M-3.4\ge3D-(21/16)T\ge(27/16)D>D$, contradicting \eqref{slack}. This proves the energy bound. Restore the original $s=-\cos\theta$ from now on.
+
+\newpage
+\subsection{From energy to perimeter}
+The usual estimate $E\le4+(P-4)^2$ treats all the length above one as though it could sit on a single edge. We can rule out that concentration.
+
+Delete a longest edge. Write $R$ for the sum of squares on the remaining path. Its endpoints occur once in the cosine-law sum and its three internal vertices occur twice. The latter three contribute at least one additional unit of squared radius by the centroid identity. Using \eqref{path},
+\[
+ R>M+1+2sA_4\ge4.4+2.6s.
+\]
+Let $x=2k=\sqrt{2+2s}$ and $y=\sqrt{1.4+2.6s}$. Then $1<y\le x$.
+For any $j$ lengths $a_i\ge1$ with total $H$ we have
+\begin{equation}\label{excess}
+ \sum a_i^2\le j-1+(H-j+1)^2,
+\end{equation}
+by bounding $\sum(a_i-1)^2$ by $(\sum(a_i-1))^2$. Apply this to the four path edges. They have total length at least $3+y$.
+
+Suppose $P\le3+2x$ and denote a longest edge length by $a$. The path estimate gives $a\le2x-y$. There are two possibilities.
+
+If $a\le x$, each edge satisfies $(\ell_i-1)(x-\ell_i)\ge0$. Summing gives
+\[
+ E\le(x+1)P-5x\le3+2x^2=7+4s.
+\]
+If $a\ge x$, use \eqref{excess} on the path of total length at most $3+2x-a$. This gives
+\[
+ E\le a^2+3+(2x-a)^2=7+4s+2(a-x)^2.
+\]
+Now $0\le a-x\le x-y$ and
+\[
+ x-y=\frac{0.6(1-s)}{x+y}\le\frac{0.6}{1.41+1.18}<0.24.
+\]
+Both cases give $E<7.12+4s$, the desired contradiction. \hfill$\square$
+
+\subsection{Why the longest edge matters}
+At a right-angle threshold, the perimeter assumption would give $P\le 3+2\sqrt2$. Applying \eqref{excess} to all five edges allows $E$ as large as $13-4\sqrt2$, about $7.343$. Removing the longest edge lowers the allowable energy to
+$7+2(\sqrt2-\sqrt{1.4})^2$, about $7.107$. The estimate $E>7.12$ now suffices. 
+\subsection{Returning to the original scale}
+If all distances between vertices are at least $\delta>0$, write $L_i$ for the original edge lengths. Applying the theorem to $\ell_i=L_i/\delta$ gives
+\[
+ \sum L_i>\delta\bigl(3+4\sin(\theta/2)\bigr),\qquad
+ \sum L_i^2>\delta^2(7.12-4\cos\theta).
+\]
+The directed angle sum above also gives $\pi\le\sum |t_i|<5(\pi-\theta)$, so the hypotheses require $\theta<4\pi/5$.
+\newpage
+\section{A packing bound for five points}\label{pack}
+We prove the five-point second-moment bound of Graham and Sloane \cite[Theorem~1]{GS}. The contact graph of a hypothetical minimizer reduces the problem to three configurations. The main geometric estimate concerns a shortest diagonal of an equilateral five-cycle.
+
+\begin{lemma}\label{moment}
+For $j=1,2,3,4,5$ planar points at mutual distances at least one, the sum of squared distances to any prescribed point is at least $0,1/2,1,2,17/5$, respectively.
+\end{lemma}
+\begin{proof}
+With $G$ the centroid and $d_{ih}=|X_i-X_h|$, we have
+\[
+ \sum_i |X_i-O|^2=\sum_i |X_i-G|^2+j|G-O|^2,\qquad
+ j\sum_i |X_i-G|^2=\sum_{i<h}d_{ih}^2.
+\]
+This settles the first three cases. For four points choose affine dependence coefficients $\lambda_i$ with $\sum\lambda_i=0$, $\sum\lambda_iX_i=0$, $\sum\lambda_i^2=1$. Expanding gives
+\[
+ \sum_{i<h}\lambda_i\lambda_h(d_{ih}^2-1)=1/2.
+\]
+Each product is at most $1/4$. Indeed, both $\lambda_i^2+\lambda_h^2$ and the sum of the other two squares are at least $(\lambda_i+\lambda_h)^2/2$. Thus $\sum_{i<h}d_{ih}^2\ge8$.
+
+\subsection{Every vertex has two or more contacts}
+Suppose five separated points have $M=\sum|X_i|^2<17/5$. Minimize $M$ over all separated configurations. We may restrict to the compact set where all radii are at most two, since any larger radius already contributes more than four. Translation gives $G=0$, so the ten squared distances sum to $5M<17$.
+
+For a vertex $P$ of radius $r$, the other four have centroid $-P/4$. Hence
+\[
+ 4\le\sum_{Z\ne P}|Z-P|^2=M+5r^2,\qquad M\ge2+\tfrac54r^2.
+\]
+It follows that $0.12<r^2<1.12$. Join two vertices when they are one unit apart. An isolated vertex could move inward. If $P$ has just one contact $Q$, let $u=P-Q$. Both directions perpendicular to $u$ are feasible for small moves, since the contact distance increases. Minimality makes $P$ parallel to $u$. Thus $P=au$, $Q=(a-1)u$, and the radial bounds give $0.34\le a\le0.66$.
+
+In coordinates along and perpendicular to $u$, each other point satisfies
+\[
+ x^2+y^2\le1.12,\qquad (x-a)^2+y^2\ge1,\qquad (x+1-a)^2+y^2\ge1.
+\]
+Thus $x\le(a^2+0.12)/(2a)\le0.43$ by checking the endpoints of the convex function of $a$. Replacing $a$ by $1-a$ bounds $-x$ likewise. Weighting the last two inequalities by $1-a,a$ gives $x^2+y^2\ge1-a(1-a)\ge0.75$. Hence $0.75\le |y|\le1.06$. Two of the three points have the same sign of $y$. Their squared distance is at most $0.86^2+0.31^2<1$, a contradiction.
+
+\newpage
+\subsection{Three possible contact patterns}
+A finite graph of minimum degree two contains a cycle. Choose a longest one. If it has length four, the fifth vertex has two neighbors on it. Adjacent neighbors give a five-cycle, and opposite neighbors give a copy of $K_{2,3}$. If the longest cycle is a triangle, neither outside vertex can touch two triangle vertices, since that gives a four-cycle. Thus the outside vertices touch one another and each touches the triangle. Distinct attachments yield a five-cycle. A shared attachment gives two triangles with a common vertex.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.04]
+\begin{scope}[xshift=-4.5cm]
+\foreach \i in {0,...,4} \coordinate (P\i) at (90+72*\i:1.04);
+\draw[sea,very thick] (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+\foreach \i in {0,...,4} \fill[ink] (P\i) circle(2pt);
+\node at (0,-1.48) {Five-cycle};
+\end{scope}
+\foreach \x in {-.92,.92}{
+\foreach \y in {-.92,0,.92} \draw[sea,very thick] (\x,0)--(0,\y);
+\fill[ink] (\x,0) circle(2pt);}
+\foreach \y in {-.92,0,.92} \fill[ink] (0,\y) circle(2pt);
+\node at (0,-1.48) {$K_{2,3}$};
+\begin{scope}[xshift=4.5cm]
+\foreach \x in {-1,1}{
+\draw[sea,very thick] (0,0)--(\x,.61)--(\x,-.61)--cycle;
+\foreach \y in {-.61,.61} \fill[ink] (\x,\y) circle(2pt);}
+\fill[rust] (0,0) circle(2.4pt);
+\node at (0,-1.48) {Two triangles};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\figtext{The three subgraphs are drawn schematically. An edge denotes a required unit distance. Other contacts are allowed. The middle graph has no realization by five distinct planar points at the indicated distances.}
+
+\step{Two common centers}
+In $K_{2,3}$ the three vertices in one class would all belong to the intersection of two distinct unit circles. This is impossible.
+
+\step{Two triangles}
+Translate their common vertex to the origin and write $B,C,D,E$ for the other four vertices, now unit vectors. We have $B\cdot C=D\cdot E=1/2$. Set $U=B+C$. For $Z=D,E$ write $p=U\cdot Z$ and $q=(B-C)\cdot Z$. The vectors $U,B-C$ are perpendicular, with squared norms three and one, so
+\[
+ p^2+3q^2=3,\qquad p+q\le1,\qquad p-q\le1.
+\]
+The inequalities follow from separation of $Z$ from both $B$ and $C$. Thus $p\le1$ and $3\le p^2+3(1-p)^2$, forcing $p\le0$.
+
+Put $p_1=U\cdot D$ and $p_2=U\cdot E$. Resolving $U$ along $D$ and its perpendicular, using $D\cdot E=1/2$, gives
+\[
+ p_1^2+p_2^2-p_1p_2=\tfrac34|U|^2=\tfrac94.
+\]
+Since both projections are nonpositive, $(p_1+p_2)^2\ge9/4$ and $p_1+p_2\le-3/2$. The six contact squares contribute six. The other four contribute $8-2U\cdot(D+E)$. Their combined total is at least seventeen, again impossible.
+
+\newpage
+\subsection{A shortest diagonal in a five-cycle}\label{diagonal}
+Suppose $ABCDE$ is a cycle of unit edges. Its five squared diagonals sum to less than twelve. Choose a shortest diagonal $AC$ of length $d$, so $1\le d\le\sqrt{2.4}<1.55$. Use coordinates
+\[
+ A=(0,0),\quad B=(d/2,b),\quad C=(d,0),\quad D=(d-p,y),\quad E=(q,z).
+\]
+Write $L=d-p-q$. The unit edges give
+\[
+ b^2=1-d^2/4,\qquad p^2+y^2=q^2+z^2=1,\qquad L^2+(y-z)^2=1.
+\]
+Since $AD,CE\ge d$, both $p,q\le 1/(2d)\le1/2$. Also $L\le1$, so $p+q\ge0$. Thus $|p|,|q|\le1/2$, $0\le L\le1$ and $y^2,z^2\ge3/4$. As $|y-z|\le1$, $y,z$ have the same sign.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.64]
+\coordinate (A) at (0,0);\coordinate (C) at (1.5,0);
+\coordinate (B) at (.75,-.661438);\coordinate (D) at (1.25,.968246);\coordinate (E) at (.25,.968246);
+\draw[sea,very thick,fill=sea!5] (A)--(B)--(C)--(D)--(E)--cycle;
+\draw[rust,thick] (A)--(C) node[below,midway] {$d$};
+\draw[gray,dashed] (D)--(1.25,0) (E)--(.25,0);
+\draw[ink,thin,<->] (.25,.4)--(1.25,.4) node[above,midway] {$L$};
+\foreach \p/\pos in {A/left,B/below,C/right,D/above,E/above}
+ \fill[ink] (\p) circle(1.3pt) node[\pos]{$\p$};
+\node[anchor=west,text width=7.6cm,font=\small,text=ink] at (2.1,.18)
+ {The horizontal projection of $DE$ has length $L$. The drawing shows a symmetric example. The inequalities below determine the relative signs of $b,y,z$ without assuming convexity or symmetry.};
+\end{tikzpicture}
+\end{center}
+\step{Horizontal contribution}
+Both $|y|,|z|\in[0.86,1]$, so $|y-z|\le0.14$, $L\ge0.98$ and $d-L\le0.6$. Since $(y-z)(y+z)=(q-p)(d-L)$, $|q-p|\le1$ and $(y+z)^2\ge3$,
+\[
+ 3(1-L)\le3(1-L^2)\le(d-L)^2\le0.6(d-L).
+\]
+Thus $1-L\le(d-1)/4$. Since $d\le2$, we get $3dL\ge3+1.5(d-1)$.
+
+\step{Vertical contribution}
+Put $H=1.5-0.75(d-1)>0$. Both $|2by|$ and $|2bz|$ are at least $\sqrt{3(1-d^2/4)}\ge H$. The last comparison follows on squaring, since the difference is $3(d-1)(11-7d)/16$. The products have the same sign. From $BD,BE\ge d$,
+\[
+ 2by+2bz\le4-2d^2-d(p+q)\le4-2d^2<2H.
+\]
+Both products must be negative. Consequently $-2b(y+z)\ge3-1.5(d-1)$. Expanding the diagonal squares now gives
+\[
+ AC^2+AD^2+CE^2+BD^2+BE^2=6+3dL-2b(y+z)\ge12,
+\]
+the final contradiction.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{GS} R. L. Graham and N. J. A. Sloane.
+\href{https://doi.org/10.1007/BF02187775}{Penny-packing and two-dimensional codes}.
+\emph{Discrete \& Computational Geometry} \textbf{5} (1990), 1--11.
+\end{thebibliography}\end{document}
