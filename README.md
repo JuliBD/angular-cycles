@@ -20,7 +20,7 @@ Why insist on open disks? A unit square's center lies on the boundary of all fou
 
 ## The general question
 
-Replace the disk condition by requiring a point $O$ from which each edge subtends an angle strictly greater than $\theta$, with $\pi/2 \le \theta < \pi$. Theorem 1 on page 1 gives the two sharp bounds. The extremal family changes at 150°, when keeping one diagonal at least one unit long forces unequal side lengths. Section 2 gives the construction.
+Replace the disk condition by requiring a point $O$ from which each edge subtends an angle strictly greater than $\theta$, with $\pi/2 \le \theta \lt \pi$. Theorem 1 on page 1 gives the two sharp bounds. The extremal family changes at 150°, when keeping one diagonal at least one unit long forces unequal side lengths. Section 2 gives the construction.
 
 The related papers by [Soberón and Tang](https://arxiv.org/abs/2011.12218) and [Pirahmad, Polyanskii and Vasilevskii](https://arxiv.org/abs/2108.09795) study existence of suitable orders. This draft asks for lower bounds on the cost of every qualifying order under a separation condition.
 
