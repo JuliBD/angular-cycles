@@ -1,4 +1,4 @@
-# Sharp length and energy bounds for separated cycles with intersecting angular lenses
+# Sharp uniform length and energy bounds for separated cycles with intersecting angular lenses
 
 [Manuscript (17 pages)](AngularCycles-Revised.pdf) · [Main theorem in Lean](lean/AngleTotals.lean#L107) · [Axiom audit](lean/Recheck.txt) · [Five-vertex proof (7 pages)](PentagonProof-Revised.pdf)
 
@@ -14,7 +14,7 @@ $$
 \sum_i \ell_i > n+2\sqrt{2}-2, \qquad \sum_i \ell_i^2 > n+2.
 $$
 
-Both additive constants are sharp **uniformly over all sizes**. The same family of concave quadrilaterals approaches both bounds. For five or more vertices, crossings are allowed.
+**What does uniform sharpness mean?** Neither additive constant can be increased if the inequalities must hold for every $n \ge 4$. One family of concave quadrilaterals approaches both bounds simultaneously. For $n \ge 5$, the inequalities hold even when edges cross.
 
 Why insist on open disks? A unit square's center lies on the boundary of all four disks. Its perimeter and sum of squared edge lengths are both four. Allowing that boundary point would invalidate both inequalities.
 
@@ -23,6 +23,11 @@ Why insist on open disks? A unit square's center lies on the boundary of all fou
 Replace the disk condition by requiring a point $O$ from which each edge subtends an angle strictly greater than $\theta$, with $\pi/2 \le \theta \lt \pi$. Theorem 1 on page 1 gives the two sharp bounds. The extremal family changes at 150°, when keeping one diagonal at least one unit long forces unequal side lengths. Section 2 gives the construction.
 
 The related papers by [Soberón and Tang](https://arxiv.org/abs/2011.12218) and [Pirahmad, Polyanskii and Vasilevskii](https://arxiv.org/abs/2108.09795) study existence of suitable orders. This draft asks for lower bounds on the cost of every qualifying order under a separation condition.
+
+## Open questions
+
+* **Fixed size.** At 90°, the [five-vertex proof](PentagonProof-Revised.pdf) gives a squared-length sum greater than 7.12, compared with 7 from the uniform bound. For each fixed $n \ge 5$ and feasible angle threshold, what are the exact infima? Can one sequence approach both?
+* **Crossing quadrilaterals.** At 90°, the crossing example in the manuscript approaches the same two bounds as the simple quadrilaterals. Do the inequalities still hold if we allow crossings at four vertices throughout the angular range?
 
 ## Feedback sought
 
@@ -38,12 +43,12 @@ I submitted [the original square proof to Left to Solve](https://github.com/left
 
 ## How to check the formalization
 
-The paper's appendix on page 17 maps the proof to Lean declarations. The code uses Lean 4.33.1 and mathlib v4.33.1.
+Start with the [Lean proof map](lean/README.md#proof-map) or the appendix on page 17. The code uses Lean 4.33.1 and mathlib v4.33.1.
 
 | Question | Entry point |
 | --- | --- |
 | What is the precise angle condition and conclusion? | [Viewed and angle_totals](lean/AngleTotals.lean#L104) |
-| What is the class over which sharpness is proved? | [Eligible and excesses](lean/Recheck.txt#L3), [optimal](lean/Optimal.lean#L50) |
+| What is the class over which sharpness is proved? | [Eligible and excesses](lean/Optimal.lean#L9), [optimal](lean/Optimal.lean#L50) |
 | Is the five-point packing bound a hypothesis? | [fiveMoment and analyticFive](lean/AnalyticFive.lean#L11) prove and use it |
 | What does the stronger pentagon result say? | [pentagon_explicit](lean/ScaledFive.lean#L41) |
 

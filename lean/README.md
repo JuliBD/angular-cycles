@@ -1,4 +1,29 @@
-# A direct Lean proof of the angle-dependent pentagon bounds
+# Lean proofs for angular cycles
+
+## Proof map
+
+Start with [the viewing condition and main theorem](AngleTotals.lean#L104). The hypothesis `hs` requires disjoint opposite edges only for four vertices. For the full list of checked statements and their axioms, see [Audit.lean](Audit.lean) and its [recorded output](Recheck.txt).
+
+```mermaid
+flowchart TD
+    A[Four vertices] --> D[Uniform bounds]
+    B[Five vertices] --> D
+    C[Six or more vertices] --> D
+    E[Five-point packing] --> B
+    D --> F[Exact infima]
+    G[Quadrilateral construction] --> F
+```
+
+| Proof step | Where to read |
+| --- | --- |
+| Four vertices | [Sweep.four](AngleTotals.lean#L79) applies the quadrilateral bound. |
+| Five vertices | [fiveMoment](AnalyticFive.lean#L11) supplies the packing estimate for [analyticFive](AnalyticFive.lean#L30). [pentagon_explicit](ScaledFive.lean#L41) gives the stronger bounds at arbitrary scale. |
+| Six or more vertices | [sixUp](Many.lean#L251) handles the large cycles. |
+| Sharpness | [sharp](SharpAngle.lean#L157) constructs quadrilaterals. [simultaneous](Optimal.lean#L39) and [optimal](Optimal.lean#L50) establish the two infima over the [eligible cycles](Optimal.lean#L9). |
+
+Use the [reproduction commands](#reproduction) to check the proofs. The project uses `bash build.sh` to compile the modules and run the axiom audit.
+
+## Five-vertex bounds
 
 The main entry point is `Sweep.pentagon_explicit` in `ScaledFive.lean`. The two shorter statements are `Direct.analyticFive` and `Direct.fiveMoment` in `AnalyticFive.lean`. The latter proves the packing theorem from separation alone.
 
