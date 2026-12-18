@@ -2,7 +2,9 @@
 
 [Manuscript (17 pages)](AngularCycles-Revised.pdf) · [Main theorem in Lean](lean/AngleTotals.lean#L107) · [Axiom audit](lean/Recheck.txt) · [Five-vertex proof (7 pages)](PentagonProof-Revised.pdf)
 
-**Research draft for feedback.** How short can a cycle be if the open disks with its edges as diameters share a point?
+[![Lean proofs](https://github.com/JuliBD/angular-cycles/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/JuliBD/angular-cycles/actions/workflows/lean.yml)
+
+**AI-assisted research draft seeking expert feedback.** How short can a cycle be if the open disks with its edges as diameters share a point?
 
 ## The right-angle case
 
